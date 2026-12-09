@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Bootleg Meme Zine</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Caveat:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">The Bootleg Meme Transmission Guide</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/studio.html">Studio</a>
+      <a href="/gallery.html" class="active">Gallery</a>
+    </nav>
+  </header>
+
+  <main class="gallery">
+    <div class="gallery-head">
+      <h2>Transmission Gallery</h2>
+      <a class="btn btn-pink" href="/studio.html">＋ Make a Meme</a>
+    </div>
+    <div class="meme-grid" id="memeGrid"></div>
+    <div class="empty" id="emptyState" style="display:none;">
+      <p>No transmissions received yet.</p>
+      <p style="margin-top:8px;">Be the first to send a meme into the pasture → <a href="/studio.html">Go to Studio</a></p>
+    </div>
+  </main>
+
+  <script src="/js/gallery.js"></script>
+</body>
+</html>

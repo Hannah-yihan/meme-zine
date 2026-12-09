@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio — Bootleg Meme Zine</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Caveat:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">The Bootleg Meme Transmission Guide</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/studio.html" class="active">Studio</a>
+      <a href="/gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <main class="studio">
+    <!-- Sticker tray -->
+    <aside class="panel">
+      <h3>Sticker Pack</h3>
+
+      <div class="tray-group-title">Cut-out cats</div>
+      <div class="tray three" id="tray">
+        <img class="cut" src="/assets/cat-01.png" alt="cat 1" draggable="true" />
+        <img class="cut" src="/assets/cat-02.png" alt="cat 2" draggable="true" />
+        <img class="cut" src="/assets/cat-03.png" alt="cat 3" draggable="true" />
+        <img class="cut" src="/assets/cat-04.png" alt="cat 4" draggable="true" />
+        <img class="cut" src="/assets/cat-05.png" alt="cat 5" draggable="true" />
+        <img class="cut" src="/assets/cat-06.png" alt="cat 6" draggable="true" />
+        <img class="cut" src="/assets/cat-07.png" alt="cat 7" draggable="true" />
+        <img class="cut" src="/assets/cat-08.png" alt="cat 8" draggable="true" />
+        <img class="cut" src="/assets/cat-09.png" alt="cat 9" draggable="true" />
+        <img class="cut" src="/assets/banana-cat.png" alt="banana cat" draggable="true" />
+        <img class="cut" src="/assets/strawberry-cat.png" alt="strawberry cat" draggable="true" />
+        <img class="cut" src="/assets/statue-cat.png" alt="statue cat" draggable="true" />
+      </div>
+
+      <div class="tray-group-title">Scenes &amp; sheets</div>
+      <div class="tray">
+        <img src="/assets/cat-explosion.jpg" alt="explosion cat" draggable="true" />
+        <img src="/assets/cat-space.jpg" alt="space cat" draggable="true" />
+        <img src="/assets/cat-stickers.jpg" alt="sticker sheet 3x3" draggable="true" />
+        <img src="/assets/strawberry-sheet.png" alt="strawberry cat sheet" draggable="true" />
+        <img src="/assets/cat-alien.jpg" alt="alien cat" draggable="true" />
+        <img src="/assets/cat-fire.jpg" alt="fire cat" draggable="true" />
+        <img src="/assets/cat-longleg.jpg" alt="long leg cat" draggable="true" />
+        <img src="/assets/cat-scream.jpg" alt="scream cat" draggable="true" />
+        <img src="/assets/cat-fork.jpg" alt="fork my life cat" draggable="true" />
+      </div>
+
+      <div class="tray-group-title">Backgrounds</div>
+      <div class="tray three">
+        <img src="/assets/bg-blue-checker.png" alt="blue checkerboard" draggable="true" />
+        <img src="/assets/bg-pink-checker.png" alt="pink checkerboard" draggable="true" />
+        <img src="/assets/bg-yellow-checker.png" alt="yellow checkerboard" draggable="true" />
+      </div>
+
+      <p style="margin-top:12px;font-size:0.78rem;color:var(--muted);line-height:1.6;">
+        Click or drag a sticker onto the board. Drag a sticker to move it, then scale, rotate or delete it.
+        Captions have a small <strong>⠿ drag</strong> handle — grab that to place the text anywhere, and click the
+        text itself to edit it. Brush strokes always land on top of the memes, and the eraser only rubs
+        out brush strokes — your pictures stay untouched.
+      </p>
+    </aside>
+
+    <!-- Canvas -->
+    <section class="board-wrap">
+      <div id="board">
+        <canvas id="brush"></canvas>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" hidden />
+    </section>
+
+    <!-- Toolbar -->
+    <aside class="panel tool-col">
+      <h3>Tools</h3>
+      <button class="btn" id="btnText">＋ Add Text</button>
+      <button class="btn" id="btnBrush">✏️ Brush</button>
+      <button class="btn" id="btnEraser">🧽 Eraser</button>
+      <div class="field">
+        <label>Brush color</label>
+        <select id="brushColor">
+          <option value="#ff4fa3">Pink</option>
+          <option value="#2b2b2b">Ink black</option>
+          <option value="#f6d743">Bright yellow</option>
+          <option value="#8fcfe8">Sky blue</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Brush size <span id="brushSizeLabel">6</span></label>
+        <input type="range" id="brushSize" min="2" max="24" value="6" />
+      </div>
+      <button class="btn" id="btnCutout">✂️ Cutout</button>
+      <button class="btn" id="btnUpload">📁 Upload Image</button>
+      <hr style="border:none;border-top:1.5px dashed #ccc;" />
+      <button class="btn btn-sm" id="btnScaleDown">－ Shrink</button>
+      <button class="btn btn-sm" id="btnScaleUp">＋ Enlarge</button>
+      <button class="btn btn-sm" id="btnRotate">⟳ Rotate 15°</button>
+      <button class="btn btn-sm btn-danger" id="btnDelete">🗑 Delete Selection</button>
+      <button class="btn btn-ghost btn-sm" id="btnClear">Clear Canvas</button>
+      <hr style="border:none;border-top:1.5px dashed #ccc;" />
+      <button class="btn btn-yellow" id="btnDownload">⬇ Download PNG</button>
+      <button class="btn btn-pink" id="btnSubmit">📡 Send to Gallery</button>
+    </aside>
+  </main>
+
+  <!-- Submission modal -->
+  <div class="modal-mask" id="modalMask">
+    <div class="modal">
+      <h3>Transmission Entry</h3>
+      <div class="field">
+        <label>Title</label>
+        <input type="text" id="memeTitle" maxlength="80" placeholder="Untitled Transmission" />
+      </div>
+      <div class="field">
+        <label>Author (leave blank / collective)</label>
+        <input type="text" id="memeAuthor" maxlength="40" placeholder="anonymous / collective" />
+      </div>
+      <div class="field">
+        <label>Note / Source</label>
+        <textarea id="memeNote" rows="3" maxlength="200" placeholder="Where did this meme travel from?"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btnCancel">Cancel</button>
+        <button class="btn btn-pink" id="btnConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cutout modal -->
+  <div class="modal-mask" id="cutMask">
+    <div class="modal modal-wide">
+      <h3>Cutout Studio</h3>
+      <div class="cutout-body">
+        <div class="cutout-preview">
+          <canvas id="cutCanvas"></canvas>
+          <div class="hint">Click the background to erase it. Turn on Erase mode, then click or drag.</div>
+        </div>
+        <div class="cutout-controls">
+          <div class="cut-status" id="cutStatus">Choose a source below.</div>
+          <div class="cut-sources" id="cutSources">
+            <img data-src="/assets/cat-stickers.jpg" src="/assets/cat-stickers.jpg" alt="sheet" />
+            <img data-src="/assets/cat-explosion.jpg" src="/assets/cat-explosion.jpg" alt="explosion" />
+            <img data-src="/assets/cat-space.jpg" src="/assets/cat-space.jpg" alt="space" />
+            <img data-src="/assets/cat-alien.jpg" src="/assets/cat-alien.jpg" alt="alien" />
+            <img data-src="/assets/cat-longleg.jpg" src="/assets/cat-longleg.jpg" alt="long leg" />
+            <img data-src="/assets/cat-scream.jpg" src="/assets/cat-scream.jpg" alt="scream" />
+            <img data-src="/assets/cat-fork.jpg" src="/assets/cat-fork.jpg" alt="fork" />
+            <img data-src="/assets/cat-fire.jpg" src="/assets/cat-fire.jpg" alt="fire" />
+          </div>
+          <button class="btn btn-sm" id="cutUpload">📁 Upload your own</button>
+          <div class="field">
+            <label>Tolerance <span id="tolLabel">32</span></label>
+            <input type="range" id="cutTol" min="0" max="120" value="32" />
+          </div>
+          <button class="btn btn-sm btn-yellow" id="cutAuto">Remove background</button>
+          <button class="btn btn-sm" id="cutErase">Erase mode: OFF</button>
+          <button class="btn btn-sm btn-ghost" id="cutRestore">Restore original</button>
+          <button class="btn btn-sm" id="cutSlice">Slice sheet 3 × 3</button>
+          <button class="btn btn-sm btn-pink" id="cutAdd">Add to board</button>
+          <button class="btn btn-sm btn-ghost" id="cutClose">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="cutFile" accept="image/*" hidden />
+  <script src="/js/editor.js"></script>
+</body>
+</html>

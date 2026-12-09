@@ -1,0 +1,9 @@
+node_modules/
+data/
+.DS_Store
+*.log
+
+# 本地临时工具，别提交（54MB 的隧道程序）
+tools/cloudflared.exe
+cloudflared.exe
+*.exe

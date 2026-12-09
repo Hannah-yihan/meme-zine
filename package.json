@@ -1,0 +1,18 @@
+{
+  "name": "meme-zine",
+  "version": "1.0.0",
+  "description": "The Bootleg Meme Transmission Guide — collaborative meme remix platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["meme", "remix", "zine", "express", "lowdb"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "lowdb": "^1.0.0"
+  }
+}

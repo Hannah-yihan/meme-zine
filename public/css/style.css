@@ -1,0 +1,458 @@
+/* ===== The Bootleg Meme Transmission Guide ===== */
+:root {
+  --sky: #bfe6f5;
+  --sky-deep: #8fcfe8;
+  --white: #ffffff;
+  --yellow: #f6d743;
+  --pink: #ff4fa3;
+  --pink-soft: #ffd3e8;
+  --ink: #2b2b2b;
+  --muted: #6b7a82;
+  --board: #fdfdfd;
+  /* square canvas: just a bit shorter than the screen, never wider than the layout allows */
+  --board-size: min(calc(100vh - 100px), 56vw);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans SC", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background-color: var(--white);
+  /* light blue-white checkerboard */
+  background-image:
+    linear-gradient(45deg, #eaf6fb 25%, transparent 25%, transparent 75%, #eaf6fb 75%),
+    linear-gradient(45deg, #eaf6fb 25%, transparent 25%, transparent 75%, #eaf6fb 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  min-height: 100vh;
+}
+
+.hand { font-family: "Caveat", "Noto Sans SC", cursive; }
+
+/* ---- top navigation ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background: linear-gradient(180deg, var(--sky-deep), var(--sky));
+  border-bottom: 2px dashed var(--white);
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar .brand {
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.topbar nav { display: flex; gap: 18px; }
+.topbar nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.topbar nav a:hover, .topbar nav a.active {
+  background: var(--white);
+  color: var(--pink);
+}
+
+/* ---- shared buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .12s ease, background .12s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-pink { background: var(--pink); color: #fff; border-color: var(--ink); }
+.btn-yellow { background: var(--yellow); }
+.btn-ghost { background: transparent; }
+.btn-sm { padding: 7px 12px; font-size: 0.85rem; }
+.btn-danger { background: #fff; border-color: var(--pink); color: var(--pink); }
+
+/* ---- Hero ---- */
+.hero {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+.hero-stage {
+  position: relative;
+  border: 3px solid var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #aee3f7 0%, #dff3fc 55%, #b7e3a1 55%, #8ecf7a 100%);
+  min-height: 380px;
+  padding: 48px 32px;
+  text-align: center;
+}
+.hero-stage h1 {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  color: #fff;
+  -webkit-text-stroke: 2px var(--pink);
+  text-shadow: 3px 3px 0 var(--pink);
+}
+.hero-stage .sub {
+  margin-top: 14px;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+.hero-stage .start { margin-top: 26px; }
+.hero-stickers {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  justify-content: center; margin-top: 28px;
+}
+.hero-stickers img {
+  height: 96px; border-radius: 14px;
+  border: 2px solid #fff;
+  box-shadow: 2px 2px 0 rgba(43,43,43,.25);
+  transform: rotate(-3deg);
+}
+.hero-stickers img:nth-child(even) { transform: rotate(3deg); }
+
+/* ---- intro cards ---- */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+}
+.card {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 4px 4px 0 var(--pink-soft);
+}
+.card h2 {
+  font-family: "Caveat", cursive;
+  font-size: 1.7rem; color: var(--pink);
+  margin-bottom: 10px;
+}
+.card p { line-height: 1.7; font-size: 0.95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip {
+  background: var(--yellow); border: 1.5px solid var(--ink);
+  border-radius: 999px; padding: 4px 12px; font-size: 0.8rem;
+}
+.chip.pink { background: var(--pink-soft); }
+.chip.sky { background: var(--sky); }
+
+/* ---- studio layout ---- */
+.studio {
+  width: 100%;
+  max-width: 1620px;
+  margin: 12px auto 24px;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.panel {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px;
+  width: 250px;
+}
+/* sticker tray hugs the far left, tools hug the far right, board stays dead centre */
+.studio > .panel:first-of-type { justify-self: start; }
+.studio > .tool-col { justify-self: end; }
+.panel h3 {
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem; margin-bottom: 12px; color: var(--ink);
+}
+.tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.tray img {
+  width: 100%; aspect-ratio: 1; object-fit: cover;
+  border: 1.5px solid var(--ink); border-radius: 8px;
+  cursor: grab; background: #f2f2f2;
+}
+.tray img:hover { border-color: var(--pink); }
+
+/* the board is a little smaller than the screen and stays pinned in its centre while you scroll */
+.board-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  justify-self: center; align-self: start;
+  position: sticky;
+  top: calc((100vh - var(--board-size)) / 2);
+  z-index: 2;
+}
+#board {
+  position: relative;
+  width: var(--board-size);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--board);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  /* keeps every board layer inside the board, so nothing can ever cover a dialog */
+  isolation: isolate;
+  box-shadow: 6px 6px 0 var(--sky-deep);
+  background-image:
+    linear-gradient(45deg, #f7f7f7 25%, transparent 25%, transparent 75%, #f7f7f7 75%),
+    linear-gradient(45deg, #f7f7f7 25%, transparent 25%, transparent 75%, #f7f7f7 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+/* ink layer sits above the memes but below the captions */
+#brush {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 500; pointer-events: none;
+}
+.item { position: absolute; z-index: 10; user-select: none; }
+.item img { width: 100%; height: 100%; pointer-events: none; }
+.item.selected { outline: 2px dashed var(--pink); outline-offset: 2px; }
+
+.item.textbox {
+  display: flex; flex-direction: column; align-items: flex-start;
+  z-index: 600; cursor: move;
+}
+.textbox .grip {
+  font-family: var(--sans, sans-serif);
+  font-size: 10px; line-height: 1;
+  letter-spacing: 1px;
+  color: var(--pink);
+  background: #fff;
+  border: 1.5px solid var(--pink);
+  border-radius: 999px;
+  padding: 2px 7px;
+  margin: 0 0 2px 2px;
+  cursor: grab;
+  opacity: .45;
+  transition: opacity .12s;
+}
+.item.textbox:hover .grip,
+.item.textbox.selected .grip { opacity: 1; }
+.textbox .grip:active { cursor: grabbing; }
+.textbox .txt {
+  font-family: "Caveat", cursive;
+  outline: none;
+  cursor: text;
+  padding: 2px 6px;
+  line-height: 1.1;
+  white-space: pre-wrap;
+  min-width: 40px;
+  max-width: 520px;
+  word-break: break-word;
+}
+
+.tool-col { display: flex; flex-direction: column; gap: 10px; }
+.tool-col .btn { width: 100%; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--muted); }
+.field input, .field textarea, .field select {
+  width: 100%; border: 1.5px solid var(--ink); border-radius: 10px;
+  padding: 8px 10px; font-family: inherit; font-size: 0.9rem; background: #fff;
+}
+
+/* ---- Gallery ---- */
+.gallery {
+  max-width: 1100px; margin: 28px auto; padding: 0 24px;
+}
+.gallery-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.gallery-head h2 { font-family: "Caveat", cursive; font-size: 2rem; color: var(--pink); }
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+.meme-card {
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px;
+  overflow: hidden; box-shadow: 4px 4px 0 var(--sky);
+  display: flex; flex-direction: column;
+}
+.meme-card img { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: #fff; border-bottom: 2px solid var(--ink); }
+.meme-card .meta { padding: 12px 14px; }
+.meme-card .meta h4 { font-family: "Caveat", cursive; font-size: 1.25rem; }
+.meme-card .meta .author { font-size: 0.8rem; color: var(--pink); margin: 2px 0 6px; }
+.meme-card .meta .note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.meme-card .meta .time { font-size: 0.72rem; color: var(--muted); margin-top: 8px; }
+.empty {
+  text-align: center; padding: 60px 20px; color: var(--muted);
+  border: 2px dashed var(--sky-deep); border-radius: 18px; background: #fff;
+}
+
+/* ---- Modal ---- */
+.modal-mask {
+  position: fixed; inset: 0; background: rgba(43,43,43,.45);
+  display: none; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-mask.open { display: flex; }
+/* the cutout panel always floats above the submission dialog */
+#cutMask { z-index: 1100; }
+.modal {
+  background: #fff; border: 2px solid var(--ink); border-radius: 18px;
+  padding: 24px; width: 420px; max-width: 90vw;
+}
+.modal h3 { font-family: "Caveat", cursive; font-size: 1.5rem; margin-bottom: 14px; }
+.modal .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+
+/* ---- narrative bands (home) ---- */
+.band { padding: 60px 24px; }
+.band-inner { max-width: 1100px; margin: 0 auto; }
+.band-sky { background: linear-gradient(180deg, #c9ecf8, #9ed7ec); }
+.band-yellow { background: #fdf4cc; }
+.band-pink { background: #ffe6f1; }
+.band-white { background: #fff; }
+.band .kicker {
+  font-family: "Caveat", cursive; font-size: 1.15rem; color: var(--pink);
+  letter-spacing: .02em;
+}
+.band h2 {
+  font-family: "Caveat", cursive; font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  line-height: 1.1; margin: 4px 0 18px;
+}
+.band p { line-height: 1.8; font-size: 0.98rem; max-width: 62ch; }
+.band p + p { margin-top: 12px; }
+.band .lead { font-family: "Caveat", cursive; font-size: 1.55rem; line-height: 1.45; max-width: 30ch; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
+.step-card {
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px;
+  padding: 18px; box-shadow: 4px 4px 0 var(--pink-soft);
+}
+.step-card .num { font-family: "Caveat", cursive; font-size: 1.9rem; color: var(--pink); line-height: 1; }
+.step-card h4 { font-size: 1rem; margin: 8px 0 6px; }
+.step-card p { font-size: 0.85rem; line-height: 1.6; color: #4a5a62; }
+
+.cat-line { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: center; margin-top: 28px; }
+.cat-line img { height: 110px; width: auto; filter: drop-shadow(2px 4px 0 rgba(43,43,43,.14)); }
+
+/* ---- guide page ---- */
+.guide-hero {
+  max-width: 1100px; margin: 34px auto 0; padding: 0 24px;
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center;
+}
+.guide-hero h1 {
+  font-family: "Caveat", cursive; font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.02; color: var(--pink);
+}
+.guide-hero p { margin-top: 14px; line-height: 1.8; max-width: 46ch; }
+.guide-hero .stamp {
+  border: 2px solid var(--ink); border-radius: 18px; background: #fff;
+  padding: 18px 20px; box-shadow: 6px 6px 0 var(--sky);
+  font-family: "Caveat", cursive; font-size: 1.15rem; line-height: 1.5;
+}
+.guide-wrap { max-width: 1100px; margin: 0 auto; padding: 10px 24px 70px; }
+.guide-section {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center;
+  padding: 54px 0; border-bottom: 2px dashed #d9e9f1;
+}
+.guide-section:last-of-type { border-bottom: none; }
+.guide-section.reverse .guide-media { order: 2; }
+.guide-media img {
+  width: 100%; display: block; border: 2px solid var(--ink); border-radius: 14px;
+  box-shadow: 8px 8px 0 var(--sky); background: #fff;
+}
+.guide-media figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+.guide-text .idx {
+  font-family: "Caveat", cursive; font-size: 1.05rem; color: var(--pink); letter-spacing: .08em;
+}
+.guide-text h2 {
+  font-family: "Caveat", cursive; font-size: clamp(1.6rem, 3vw, 2.15rem);
+  line-height: 1.12; margin: 6px 0 14px;
+}
+.guide-text p { line-height: 1.78; font-size: 0.96rem; margin-bottom: 11px; }
+.guide-text ul { margin: 0 0 12px 18px; }
+.guide-text li { line-height: 1.7; font-size: 0.95rem; margin-bottom: 5px; }
+.guide-text .pull {
+  font-family: "Caveat", cursive; font-size: 1.7rem; line-height: 1.35;
+  border-left: 4px solid var(--pink); padding-left: 16px; margin: 16px 0;
+}
+.guide-cta {
+  text-align: center; padding: 64px 24px;
+  background: linear-gradient(180deg, #fff, #fff3f8);
+  border-top: 2px solid var(--ink);
+}
+.guide-cta h2 { font-family: "Caveat", cursive; font-size: 2.2rem; margin-bottom: 10px; }
+.guide-cta p { color: var(--muted); margin-bottom: 22px; }
+.guide-cta .row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ---- studio tray groups ---- */
+.tray-group-title {
+  font-family: "Caveat", cursive; font-size: 0.98rem;
+  margin: 11px 0 6px; padding-bottom: 3px; border-bottom: 1px dashed #d6e5ec;
+}
+.tray-group-title:first-of-type { margin-top: 0; }
+/* cut-outs are small icons, so they get four to a row */
+.tray.three { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tray img.cut {
+  object-fit: contain; padding: 3px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #ececec 25%, transparent 25%, transparent 75%, #ececec 75%),
+    linear-gradient(45deg, #ececec 25%, transparent 25%, transparent 75%, #ececec 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+
+/* ---- cutout modal ---- */
+.modal-wide { width: 900px; }
+.cutout-body { display: grid; grid-template-columns: 1fr 250px; gap: 20px; }
+.cutout-preview {
+  border: 2px solid var(--ink); border-radius: 12px; padding: 10px;
+  min-height: 340px; display: flex; align-items: center; justify-content: center;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #e8e8e8 25%, transparent 25%, transparent 75%, #e8e8e8 75%),
+    linear-gradient(45deg, #e8e8e8 25%, transparent 25%, transparent 75%, #e8e8e8 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  position: relative;
+}
+#cutCanvas { max-width: 100%; max-height: 460px; cursor: crosshair; touch-action: none; }
+.cutout-preview .hint {
+  position: absolute; bottom: 8px; left: 10px; right: 10px;
+  font-size: 0.75rem; color: #5b6b73; text-align: center;
+  background: rgba(255,255,255,.85); border-radius: 8px; padding: 3px 6px;
+}
+.cutout-controls { display: flex; flex-direction: column; gap: 9px; }
+.cutout-controls .btn { width: 100%; }
+.cut-sources { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 4px; }
+.cut-sources img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; cursor: pointer;
+  border: 1.5px solid var(--ink); border-radius: 8px; background: #f7f7f7;
+}
+.cut-sources img.active { border-color: var(--pink); box-shadow: 0 0 0 2px var(--pink-soft); }
+.cut-status { font-size: 0.78rem; color: var(--muted); min-height: 1.2em; }
+
+/* ---- responsive ---- */
+@media (max-width: 960px) {
+  .studio { grid-template-columns: 1fr; padding: 0 16px; }
+  .panel, .studio > .panel:first-of-type, .studio > .tool-col { width: 100%; justify-self: stretch; }
+  .board-wrap { position: static; }
+  body { --board-size: 100%; }
+  .intro-grid { grid-template-columns: 1fr; }
+  #board { width: 100%; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .guide-hero { grid-template-columns: 1fr; }
+  .guide-section { grid-template-columns: 1fr; gap: 22px; padding: 36px 0; }
+  .guide-section.reverse .guide-media { order: 0; }
+  .cutout-body { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .steps { grid-template-columns: 1fr; }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+  .topbar nav { gap: 10px; }
+  .topbar nav a { font-size: 0.85rem; padding: 4px 8px; }
+}

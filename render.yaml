@@ -1,0 +1,17 @@
+# Render Blueprint —— 在 render.com 里 New → Blueprint 选中这个仓库即可一键部署
+services:
+  - type: web
+    name: meme-zine
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # lowdb 默认写到 ./data/db.json。免费实例的文件系统重启即重置，
+      # 想保留投稿就挂一个 Persistent Disk，再把 DB_FILE 指过去。
+      # - key: DB_FILE
+      #   value: /var/data/db.json
